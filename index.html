@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Novera 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #3b2f2f 0%, #1c1615 100%);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-x: hidden;
+        }
+
+        .scene {
+            width: 100%;
+            max-width: 480px;
+            perspective: 1800px;
+        }
+
+        .diary-book {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+        }
+
+        /* Cover Page */
+        .cover {
+            position: relative;
+            min-height: 560px;
+            background: linear-gradient(145deg, #6d213c 0%, #461224 55%, #2d0916 100%);
+            border-radius: 8px 22px 22px 8px;
+            padding: 40px 26px;
+            color: #fff6ea;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            box-shadow:
+                inset 12px 0 16px rgba(0, 0, 0, 0.45),
+                0 20px 40px rgba(0, 0, 0, 0.55);
+            border-left: 9px solid #240610;
+            transform-origin: left center;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+            z-index: 5;
+        }
+
+        .cover.opening {
+            transform: rotateY(-135deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cover-badge {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border: 1px solid rgba(255, 224, 178, 0.45);
+            border-radius: 999px;
+            color: #ffe0b2;
+        }
+
+        .cover-title {
+            font-size: 34px;
+            line-height: 1.25;
+            margin: 14px 0;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .cover-emojis {
+            font-size: 30px;
+            letter-spacing: 6px;
+            margin: 10px 0 18px;
+        }
+
+        .cover-note {
+            font-size: 14px;
+            line-height: 1.75;
+            color: #f8e5d8;
+            max-width: 330px;
+        }
+
+        .unlock-box {
+            width: 100%;
+            max-width: 270px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 224, 178, 0.55);
+            background: rgba(255, 246, 234, 0.12);
+            color: #fff6ea;
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            text-align: center;
+            outline: none;
+        }
+
+        .pin-input::placeholder {
+            color: rgba(255, 246, 234, 0.55);
+            letter-spacing: 2px;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .pin-error {
+            min-height: 20px;
+            font-size: 13px;
+            color: #ffcdd2;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #ffe0b2, #f3b562);
+            color: #3a1120;
+            border: none;
+            padding: 13px 30px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        .open-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Diary Paper */
+        .diary-sheet {
+            display: none;
+            position: relative;
+            min-height: 580px;
+            background-color: #fcf7ec;
+            background-image:
+                linear-gradient(90deg, transparent 48px, #e5989b 48px, #e5989b 50px, transparent 50px),
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 33px,
+                    rgba(120, 155, 200, 0.45) 33px,
+                    rgba(120, 155, 200, 0.45) 34.5px
+                );
+            border-radius: 6px 18px 18px 6px;
+            padding: 28px 22px 22px 62px;
+            box-shadow:
+                inset 14px 0 20px -12px rgba(0, 0, 0, 0.22),
+                0 20px 40px rgba(0, 0, 0, 0.5);
+            border-left: 9px solid #4a1527;
+            flex-direction: column;
+            justify-content: space-between;
+            transform-origin: left center;
+        }
+
+        .diary-sheet.visible {
+            display: flex;
+            animation: diaryReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes diaryReveal {
+            0% {
+                opacity: 0;
+                transform: rotateY(-55deg) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateY(0deg) scale(1);
+            }
+        }
+
+        .page-content {
+            display: none;
+            transform-origin: left center;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .page-content.flip-next {
+            animation: flipForward 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .page-content.flip-prev {
+            animation: flipBackward 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes flipForward {
+            0% {
+                opacity: 0;
+                transform: rotateY(70deg) translateX(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateY(0deg) translateX(0);
+            }
+        }
+
+        @keyframes flipBackward {
+            0% {
+                opacity: 0;
+                transform: rotateY(-70deg) translateX(-14px);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateY(0deg) translateX(0);
+            }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 34px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #7a3e48;
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            font-family: 'Caveat', cursive;
+            font-size: 30px;
+            font-weight: 700;
+            color: #4a1527;
+            line-height: 34px;
+            margin-bottom: 10px;
+        }
+
+        .page-text p {
+            font-family: 'Caveat', cursive;
+            font-size: 23px;
+            line-height: 34px;
+            color: #2b2626;
+            margin-bottom: 34px;
+            word-wrap: break-word;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(74, 21, 39, 0.25);
+        }
+
+        .nav-btn {
+            background: #4a1527;
+            color: #fff6ea;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4a1527;
+            text-align: center;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .cover {
+                min-height: 520px;
+                padding: 32px 20px;
+            }
+
+            .cover-title {
+                font-size: 29px;
+            }
+
+            .cover-emojis {
+                font-size: 26px;
+                letter-spacing: 5px;
+            }
+
+            .diary-sheet {
+                min-height: 540px;
+                padding: 24px 16px 18px 46px;
+                background-image:
+                    linear-gradient(90deg, transparent 36px, #e5989b 36px, #e5989b 37.5px, transparent 37.5px),
+                    repeating-linear-gradient(
+                        to bottom,
+                        transparent 0px,
+                        transparent 31px,
+                        rgba(120, 155, 200, 0.45) 31px,
+                        rgba(120, 155, 200, 0.45) 32.5px
+                    );
+                border-left: 7px solid #4a1527;
+            }
+
+            .page-header {
+                height: 32px;
+                font-size: 11px;
+            }
+
+            .page-title {
+                font-size: 26px;
+                line-height: 32px;
+            }
+
+            .page-text p {
+                font-size: 21px;
+                line-height: 32px;
+                margin-bottom: 32px;
+            }
+
+            .nav-btn {
+                padding: 9px 12px;
+                font-size: 11.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="scene">
+    <div class="diary-book">
+        <!-- Cover -->
+        <div class="cover" id="cover">
+            <div class="cover-badge">Locked Diary 🔐</div>
+            <div>
+                <div class="cover-emojis">💖📖🌙✨</div>
+                <h1 class="cover-title">For My Novera</h1>
+                <p class="cover-note">
+                    Six full pages written straight from my heart for you, my jaan. Enter our secret code to unlock my world. 🌹💌
+                </p>
+            </div>
+            <div class="unlock-box">
+                <input
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="4"
+                    id="pinInput"
+                    class="pin-input"
+                    placeholder="Enter code"
+                    onkeydown="if(event.key==='Enter') unlockDiary()"
+                >
+                <div class="pin-error" id="pinError"></div>
+                <button class="open-btn" onclick="unlockDiary()">Unlock Diary 🔓</button>
+            </div>
+        </div>
+
+        <!-- Inside Pages -->
+        <div class="diary-sheet" id="diarySheet">
+
+            <!-- Page 1 -->
+            <div class="page-content active" id="page-0">
+                <div class="page-header">
+                    <span>Page 01 💘</span>
+                    <span>My Jaan 🌙</span>
+                </div>
+                <h2 class="page-title">Loving You, Novera ✨</h2>
+                <div class="page-text">
+                    <p>
+                        Novera, loving you has softly reshaped every corner of my life. Even the quietest hours of the day carry a tender warmth because my heart knows they always belong to you, and just hearing your name in my thoughts brings a calm I cannot explain. 💖🌸
+                    </p>
+                    <p>
+                        You are not only my girlfriend; you are my safest refuge, my favorite thought as the night settles in, and the sweetest reason a genuine smile appears on my face when I am completely alone. 🥰✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 2 -->
+            <div class="page-content" id="page-1">
+                <div class="page-header">
+                    <span>Page 02 🌹</span>
+                    <span>Soft Feelings 🎧</span>
+                </div>
+                <h2 class="page-title">How You Changed My Days 💫</h2>
+                <div class="page-text">
+                    <p>
+                        Before you, ordinary days used to slip past without leaving much behind, yet the moment you entered my world so naturally, even the simplest check-ins turned into memories I guard like treasures. 🫶🌷
+                    </p>
+                    <p>
+                        The tenderness in your voice, the way you notice things others miss, and the sincerity of your heart make me fall for you a little deeper every single day without ever trying. 💞🌙
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 3 -->
+            <div class="page-content" id="page-2">
+                <div class="page-header">
+                    <span>Page 03 ☕</span>
+                    <span>Little Details 💭</span>
+                </div>
+                <h2 class="page-title">Every Quiet Detail 🥰</h2>
+                <div class="page-text">
+                    <p>
+                        I adore the small, unscripted moments that define you — the spark when you talk about something you love, the honesty in how you express yourself, and the gentle grace you bring into my rushed thoughts. 🕯️✨
+                    </p>
+                    <p>
+                        Whenever the outside world feels noisy or heavy, a single reminder of you quiets the storm inside me and brings me back to myself like nothing else ever could. 🤍🌿
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 4 -->
+            <div class="page-content" id="page-3">
+                <div class="page-header">
+                    <span>Page 04 🌌</span>
+                    <span>Missing You 💌</span>
+                </div>
+                <h2 class="page-title">Across Every Mile 🌙</h2>
+                <div class="page-text">
+                    <p>
+                        Even during the hours when we are not speaking, my affection never steps away from you. You stay woven into the background of my routines, a constant reminder of how fortunate I am to call you mine. 💫❤️
+                    </p>
+                    <p>
+                        Distance has never weakened what I feel for you; if anything, it has taught me how steady, patient, and unshakeable real love becomes when it is held with care. 🌹🔒
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 5 -->
+            <div class="page-content" id="page-4">
+                <div class="page-header">
+                    <span>Page 05 🌷</span>
+                    <span>My Promise 💍</span>
+                </div>
+                <h2 class="page-title">Through Every Season 🌦️</h2>
+                <div class="page-text">
+                    <p>
+                        I promise to choose you on the bright, effortless days and just as firmly on the tired, moody, or uncertain ones when love needs patience, loyalty, and a listening heart the most. 🤝❤️
+                    </p>
+                    <p>
+                        I will always protect your peace, honor your feelings, and stand beside you so you never have to carry your heaviest thoughts all by yourself. 💞🌟
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page 6 -->
+            <div class="page-content" id="page-5">
+                <div class="page-header">
+                    <span>Page 06 ❤️</span>
+                    <span>Forever Yours ♾️</span>
+                </div>
+                <h2 class="page-title">Always My Novera 🌹</h2>
+                <div class="page-text">
+                    <p>
+                        These six pages are only a glimpse of what I feel, because our real story still has countless chapters ahead — late conversations, shared laughter, quiet mornings, and years of loving you even more deeply. 📖✨
+                    </p>
+                    <p>
+                        Never doubt this for a second, my jaan: you are my favorite person, my home, and the love of my life — today, tomorrow, and always. 💖🥰
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="controls">
+                <button class="nav-btn" id="prevBtn" onclick="turnPage(-1)" disabled>← Prev</button>
+                <span class="page-indicator" id="indicator">Page 1 of 6</span>
+                <button class="nav-btn" id="nextBtn" onclick="turnPage(1)">Next →</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SECRET_CODE = '2805';
+    let currentIndex = 0;
+    const totalPages = 6;
+    let isAnimating = false;
+
+    function unlockDiary() {
+        const input = document.getElementById('pinInput');
+        const error = document.getElementById('pinError');
+
+        if (input.value.trim() === SECRET_CODE) {
+            error.textContent = '';
+            input.blur();
+            openDiary();
+        } else {
+            error.textContent = 'Wrong code, try again 💕';
+            input.value = '';
+            input.focus();
+        }
+    }
+
+    function openDiary() {
+        const cover = document.getElementById('cover');
+        const sheet = document.getElementById('diarySheet');
+
+        cover.classList.add('opening');
+
+        setTimeout(() => {
+            cover.style.display = 'none';
+            sheet.classList.add('visible');
+            updateControls();
+        }, 550);
+    }
+
+    function turnPage(step) {
+        if (isAnimating) return;
+
+        const nextIndex = currentIndex + step;
+        if (nextIndex < 0 || nextIndex >= totalPages) return;
+
+        isAnimating = true;
+
+        const currentEl = document.getElementById(`page-${currentIndex}`);
+        const nextEl = document.getElementById(`page-${nextIndex}`);
+
+        currentEl.classList.remove('active', 'flip-next', 'flip-prev');
+        currentEl.style.display = 'none';
+
+        nextEl.style.display = 'block';
+        nextEl.classList.add('active', step > 0 ? 'flip-next' : 'flip-prev');
+
+        currentIndex = nextIndex;
+        updateControls();
+
+        setTimeout(() => {
+            nextEl.classList.remove('flip-next', 'flip-prev');
+            isAnimating = false;
+        }, 600);
+    }
+
+    function updateControls() {
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        document.getElementById('nextBtn').disabled = currentIndex === totalPages - 1;
+        document.getElementById('indicator').textContent = `Page ${currentIndex + 1} of ${totalPages}`;
+    }
+
+    // Mobile Swipe Support (Left / Right swipe to flip pages)
+    let touchStartX = 0;
+    const sheetEl = document.getElementById('diarySheet');
+
+    sheetEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    sheetEl.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) turnPage(1);   // Swipe Left -> Next Page
+            else turnPage(-1);           // Swipe Right -> Prev Page
+        }
+    }, { passive: true });
+</script>
+
+</body>
+</html>
